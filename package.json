@@ -1,0 +1,31 @@
+{
+  "name": "@uhpenry/guard-names",
+  "version": "0.0.1",
+  "description": "A lightweight utility for validating and blocking reserved names.",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "npx tsx src/index.ts",
+    "log": "npx tsx src/lib/example.ts",
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "watch": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest"
+  },
+  "keywords": [
+    "names",
+    "reserved",
+    "guard",
+    "checker",
+    "blocker",
+    "validation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

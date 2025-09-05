@@ -87,9 +87,9 @@ const guard = new NameReservers(
 | contains | `"*sys*"`                                  | Blocks **any name containing** `"sys"` anywhere inside |
 | regex    | `{pattern: '^test[0-9]+$', mode: 'regex'}` | Blocks any name matching a custom regular expression   |
 
-> ⚠️ Prefix = `"admin*"` → blocks `"admin123"`
-> ⚠️ Suffix = `"*panel"` → blocks `"controlpanel"`
-> ⚠️ Contains = `"*sys*"` → blocks `"mysystem"`
+- ⚠️ Prefix = `"admin*"` → blocks `"admin123"`
+- ⚠️ Suffix = `"*panel"` → blocks `"controlpanel"`
+- ⚠️ Contains = `"*sys*"` → blocks `"mysystem"`
 
 ---
 
@@ -117,10 +117,10 @@ guard.getBlockingRule('admin123');
 
 ---
 
-### `getReserved(includeUserAdded?: boolean): Rule[]`
+### `getReserved(includeNewLists?: boolean): Rule[]`
 
 Returns all active rules (excluding bypassed rules).
-`includeUserAdded` – if `true`, also includes user-added rules.
+`includeNewLists` – if `true`, also includes user-added rules.
 
 ```ts
 guard.getReserved(); // Returns active normalized rules
@@ -128,7 +128,7 @@ guard.getReserved(); // Returns active normalized rules
 
 ---
 
-### `getAllReservesCsv(includeUserAdded?: boolean): string`
+### `getAllReservesCsv(includeNewLists?: boolean): string`
 
 Returns all active rules as a **comma-separated string**.
 
@@ -138,7 +138,7 @@ guard.getAllReservesCsv(); // "root,admin,panel,..."
 
 ---
 
-### `getAllReservesPlainText(includeUserAdded?: boolean): string`
+### `getAllReservesPlainText(includeNewLists?: boolean): string`
 
 Returns all active rules as **plain text**, one per line.
 
@@ -154,7 +154,7 @@ panel
 
 ---
 
-### `getAllReservesJson(includeUserAdded?: boolean): string[]`
+### `getAllReservesJson(includeNewLists?: boolean): string[]`
 
 Returns all active rules as a JSON array of strings (patterns).
 
@@ -252,10 +252,7 @@ guard.getIncludeBypass(); // returns true/false
 If you want to improve `NameReservers`:
 
 ```bash
-git clone <repo>
+git clone https://github.com/uhpenry/guard-names.git
 pnpm install
 pnpm log
 ```
-
-- Add new features, unit tests, or improve documentation
-- Follow TypeScript and JSDoc standards for hover info

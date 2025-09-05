@@ -1,6 +1,6 @@
 {
   "name": "@uhpenry/guard-names",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A lightweight utility for validating and blocking reserved names.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",

@@ -67,7 +67,7 @@ const guard = new NameReservers(
 );
 ```
 
-### Parameters:
+### Parameters
 
 - **`newList`** – array of rules to add (strings with wildcards or objects with `pattern` and `mode`)
 - **`bypassList`** – array of strings to bypass unless `includeBypass = true`
@@ -253,8 +253,8 @@ If you want to improve `NameReservers`:
 
 ```bash
 git clone <repo>
-npm install
-npm run dev
+pnpm install
+pnpm log
 ```
 
 - Add new features, unit tests, or improve documentation

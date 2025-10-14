@@ -1,5 +1,3 @@
-import { baseReserved } from './reserved';
-
 interface Options {
   /**
    * Whether to include bypassed names in the reserved list.
@@ -27,11 +25,11 @@ type Rule =
  * matches against a reserved list of words.
  *
  * Supports:
- * - Exact matches (`word`) - Blocks the username only if it exactly equals `word`
- * - Prefix rules (`word*`) - Blocks any username that starts with `*word`
- * - Suffix rules (`*word`) - Blocks any username that ends with `*word`
- * - Contains rules (`*word*`) - Blocks any username that contains `*word*` anywhere inside it.
- * - Regex rules (`{ pattern: '^root[0-9]+$', mode: 'regex' }`) - Blocks usernames matching a custom regex pattern.
+ * - Exact matches (`word`)
+ * - Prefix rules (`word*`)
+ * - Suffix rules (`*word`)
+ * - Contains rules (`*word*`)
+ * - Regex rules (`{ pattern: '^root[0-9]+$', mode: 'regex' }`)
  *
  * Example:
  * ```ts
@@ -50,25 +48,17 @@ export class NameReservers {
   private includeBypass: boolean;
   private userAdded: Rule[];
 
-  constructor(
-    newList: Rule[] = [],
-    bypassList: string[] = [],
-    options: Options = {}
-  ) {
+  constructor(newList: Rule[] = [], bypassList: string[] = [], options: Options = {}) {
     this.includeBypass = options.includeBypass ?? false;
+    this.userAdded = newList.map((n) => typeof n === 'string' ? this.normalizeRule(n) : n);
 
-    this.userAdded = newList.map((n) =>
-      typeof n === 'string' ? this.normalizeRule(n) : n
-    );
+    const allRules = this.userAdded;
 
-    const baseRules = baseReserved.map((n) => this.normalizeRule(n));
-    const allRules = [...baseRules, ...this.userAdded];
-
-    this.exactRules = new Set();
+    this.regexRules = [];
     this.prefixRules = [];
     this.suffixRules = [];
     this.containsRules = [];
-    this.regexRules = [];
+    this.exactRules = new Set();
 
     allRules.forEach((rule) => {
       if (typeof rule === 'string') {
@@ -113,17 +103,11 @@ export class NameReservers {
     return !this.includeBypass && this.bypassList.includes(pattern);
   }
 
-  /**
-   * Check if a name is reserved
-   */
   isReserved(name: string): boolean {
     if (!name) return false;
     return !!this.getBlockingRule(name);
   }
 
-  /**
-   * Returns the rule that blocks a name, or null if not blocked
-   */
   getBlockingRule(name: string): Rule | null {
     if (!name) return null;
     const lowered = name.toLowerCase();
@@ -151,12 +135,6 @@ export class NameReservers {
     return null;
   }
 
-  /**
-   * Returns all active reserved rules as Rule[]
-   * All rules are returned as objects: { pattern, mode }
-   *
-   * @param includeNewLists - If true, includes rules added by the user
-   */
   getReserved(includeNewLists = false): Rule[] {
     const rules: Rule[] = [];
 
@@ -187,32 +165,18 @@ export class NameReservers {
     return rules;
   }
 
-  /**
-   * Returns reserved rules as CSV
-   *
-   * @param includeNewLists - If true, includes user-added rules
-   */
   getAllReservesCsv(includeNewLists = false): string {
     return this.getReserved(includeNewLists)
       .map((r) => (typeof r === 'string' ? r : this.formatRule(r)))
       .join(',');
   }
 
-  /**
-   * Returns reserved rules as plain text (one per line)
-   *
-   * @param includeNewLists - If true, includes user-added rules
-   */
   getAllReservesPlainText(includeNewLists = false): string {
     return this.getReserved(includeNewLists)
       .map((r) => (typeof r === 'string' ? r : this.formatRule(r)))
       .join('\n');
   }
 
-  /**
-   * Returns reserved rules as JSON string array
-   * @param includeNewLists - if true, includes user-added rules
-   */
   getAllReservesJson(includeNewLists = false): string[] {
     const rules: string[] = [];
     const reservedRules = includeNewLists

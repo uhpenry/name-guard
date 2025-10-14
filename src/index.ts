@@ -1,1 +1,1 @@
-export { NameReservers } from './lib/class';
+export { NameReservers } from './lib/reserve';

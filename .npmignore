@@ -1,4 +1,6 @@
-src/
+/src
 tsconfig.json
 pnpm-workspace.
 pnpm-lock.yaml
+
+
